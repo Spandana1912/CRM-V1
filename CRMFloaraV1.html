@@ -1863,7 +1863,7 @@ function renderPins(w,expandAll){
     ${chv}
   </div><div class="ps-body">`;
   sorted.forEach(({a,pin})=>{
-    const c=TC[a.type]||TC.note,sl=SL[a.status]||'',sc=a.status?`act-sb sb-${a.status}`:'',col=oc(a.owner);
+    const c=TC[a.type]||TC.note,sl=SL[a.status]||'',sc=a.status?`act-sb sb-${a.status}`:'',creator=a.createdBy||a.owner;
     h+=`<div class="act ${c.cls} pinned${expandAll?' expanded':''}" >
   <div class="act-row" onclick="this.closest('.act').classList.toggle('expanded')">
     <div class="act-ico ${c.ico}">${c.svg}</div>
@@ -1887,7 +1887,7 @@ function renderPins(w,expandAll){
       <div class="act-aside-row">
       ${buildCmtChip(a)}
       <span class="act-time">${fmtT(a.date)}</span>
-      <div class="act-own"><div class="act-av" style="background:${col}">${ini(a.owner)}</div><span>${esc(a.owner)}</span></div>
+      <div class="act-creator-badge" title="Created by: ${esc(creator)}"><div class="act-av" style="background:${oc(creator)};width:20px;height:20px;font-size:7px">${ini(creator)}</div><span class="act-creator-name">${esc(creator)}</span></div>
       <svg class="exp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
       </div>
     </div>
@@ -2061,12 +2061,10 @@ function mkCard(a,i,expandAll){
       <div class="act-aside-row">
       <span class="act-time">${fmtT(a.date)}</span>
       ${buildCmtChip(a)}
-      ${a.type==='task'?`
-        <div class="act-creator-badge" title="Created by: ${esc(a.createdBy||a.owner)}">
+      <div class="act-creator-badge" title="Created by: ${esc(a.createdBy||a.owner)}">
           <div class="act-av" style="background:${oc(a.createdBy||a.owner)};width:20px;height:20px;font-size:7px">${ini(a.createdBy||a.owner)}</div>
           <span class="act-creator-name">${esc(a.createdBy||a.owner)}</span>
         </div>
-      `:''} 
       <svg class="exp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
       </div>
       ${a.pri?`<span class="act-pri act-pri-${a.pri}" style="align-self:flex-end">${a.pri==='high'?'↑ High':a.pri==='medium'?'— Med':'↓ Low'}</span>`:''}
